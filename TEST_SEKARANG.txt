@@ -1,0 +1,80 @@
+# 🔴 URGENT: TEST THESE FILES NOW
+
+Molekul 3D tetap tidak muncul. Saya telah membuat **3 test files** untuk identify masalahnya.
+
+## ⚡ IMMEDIATE TEST (SEKARANG JUGA!)
+
+### Step 1: Buka File Ini
+**Pilih salah satu:**
+
+1. **PALING MUDAH**: `ultra_simple.html`
+   - Minimal code
+   - Full screen
+   - CH4 molecule rotating
+
+2. **DENGAN DEBUG**: `test_inline.html`
+   - Shows log messages
+   - Canvas with gradient
+   - CH4 molecule
+
+3. **TEST PLATFORM**: `index.html` (gunakan script_fixed.js)
+   - Actual 9-page platform
+   - Navigate to "Simulasi VSEPR"
+
+### Step 2: Buka di Browser
+**Cara paling mudah:**
+1. Open File Manager
+2. Go to: `C:\Users\HP\OneDrive\Desktop\CODE 1`
+3. Double-click salah satu `.html` file di atas
+4. Browser terbuka
+
+### Step 3: CEK HASILNYA
+**Anda seharusnya lihat:**
+- ✅ Gradient background
+- ✅ CH4 molecule (5 spheres)
+- ✅ Rotating otomatis
+
+**Jika TIDAK:**
+- Buka Console: Press `F12`
+- Copy any error messages
+- Report ke saya
+
+---
+
+## 🎯 PRIORITY TEST ORDER
+
+1. **FIRST**: `ultra_simple.html` ← Start here!
+2. **SECOND**: `test_inline.html` ← If first doesn't work
+3. **THIRD**: `index.html` ← If others work but main doesn't
+
+---
+
+## 📋 TELL ME AFTER TEST
+
+Please report:
+```
+1. File opened: _______________
+2. What you see: [gradient only / molecule visible / error]
+3. Molecule rotating: [YES / NO]
+4. Error messages: [Copy if any]
+```
+
+---
+
+## 💡 WHY THESE TESTS?
+
+- **ultra_simple.html**: Pure Three.js, no complexity
+- **test_inline.html**: Same but with logging
+- **index.html**: Full platform with script_fixed.js
+
+If all three fail → Three.js issue
+If only index fails → Script issue
+If all three work → Problem solved! ✅
+
+---
+
+## 🚀 OPEN NOW!
+
+Buka `ultra_simple.html` dulu. Lihat apa yang terjadi.
+
+Beri tahu hasil testing-nya!
