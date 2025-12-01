@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Kimia - Ikatan Kimia dan VSEPR</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Halaman 1: Beranda -->
+    <section id="page-beranda" class="page active">
+        <div class="container">
+            <div class="header">
+                <h1>🔬 Pembelajaran Kimia</h1>
+                <p>Ikatan Kimia dan Teori VSEPR</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>Selamat Datang!</h2>
+                <p>
+                    Modul pembelajaran ini dirancang untuk membantu Anda memahami konsep dasar ikatan kimia 
+                    dan cara memprediksi bentuk molekul menggunakan teori VSEPR (Valence Shell Electron Pair Repulsion).
+                </p>
+                <div class="learning-outcomes">
+                    <h3>📚 Tujuan Pembelajaran:</h3>
+                    <ul>
+                        <li>Menjelaskan proses pembentukan ikatan kimia (ion, kovalen)</li>
+                        <li>Memahami Struktur Lewis</li>
+                        <li>Memprediksi bentuk molekul menggunakan teori VSEPR</li>
+                        <li>Menganalisis geometri molekul 3D secara interaktif</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-next" onclick="navigateTo('page-ikatan-kimia')">
+                    Mulai Belajar →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 2: Ikatan Kimia -->
+    <section id="page-ikatan-kimia" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Ikatan Kimia</h1>
+                <p>Memahami jenis-jenis ikatan atom</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>1. Ikatan Ion</h2>
+                <p>
+                    Ikatan ion terbentuk antara atom logam dan nonlogam melalui transfer elektron. 
+                    Atom logam melepaskan elektron (menjadi kation) sedangkan atom nonlogam menerima 
+                    elektron (menjadi anion).
+                </p>
+                <div class="example-box">
+                    <strong>Contoh:</strong> NaCl (Natrium Klorida)
+                    <div class="diagram">
+                        <span class="atom">Na</span> <span class="arrow">→</span> 
+                        <span class="ion">Na⁺</span> + <span class="ion">e⁻</span>
+                    </div>
+                </div>
+
+                <h2>2. Ikatan Kovalen</h2>
+                <p>
+                    Ikatan kovalen terbentuk ketika dua atom berbagi satu atau lebih pasangan elektron. 
+                    Ikatan ini lebih kuat daripada ikatan ion dan terjadi antara nonlogam.
+                </p>
+                <div class="example-box">
+                    <strong>Contoh:</strong> H₂O (Air)
+                    <p>Dua atom H berbagi elektron dengan atom O membentuk ikatan kovalen</p>
+                </div>
+
+                <h2>3. Perbandingan Ikatan Ion vs Kovalen</h2>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Ikatan Ion</th>
+                        <th>Ikatan Kovalen</th>
+                    </tr>
+                    <tr>
+                        <td>Jenis Atom</td>
+                        <td>Logam + Nonlogam</td>
+                        <td>Nonlogam + Nonlogam</td>
+                    </tr>
+                    <tr>
+                        <td>Mekanisme</td>
+                        <td>Transfer elektron</td>
+                        <td>Berbagi elektron</td>
+                    </tr>
+                    <tr>
+                        <td>Kekuatan</td>
+                        <td>Sedang hingga Kuat</td>
+                        <td>Sangat Kuat</td>
+                    </tr>
+                    <tr>
+                        <td>Contoh</td>
+                        <td>NaCl, KBr, CaO</td>
+                        <td>H₂O, CO₂, N₂</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-prev" onclick="navigateTo('page-beranda')">
+                    ← Kembali
+                </button>
+                <button class="btn-next" onclick="navigateTo('page-struktur-lewis')">
+                    Lanjut: Struktur Lewis →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 3: Struktur Lewis -->
+    <section id="page-struktur-lewis" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Struktur Lewis</h1>
+                <p>Notasi titik untuk menggambarkan ikatan dan elektron valensi</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>Pengertian Struktur Lewis</h2>
+                <p>
+                    Struktur Lewis adalah representasi titik dari elektron valensi atom. Setiap titik 
+                    mewakili satu elektron valensi, dan pasangan titik mewakili pasangan elektron 
+                    (ikatan atau pasangan mandiri).
+                </p>
+
+                <h2>Cara Menggambar Struktur Lewis</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h3>Langkah 1: Hitung Total Elektron Valensi</h3>
+                        <p>Jumlahkan elektron valensi dari semua atom dalam molekul.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Langkah 2: Tentukan Atom Pusat</h3>
+                        <p>Atom yang paling tidak elektronegatif (biasanya bukan H atau F) menjadi atom pusat.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Langkah 3: Hubungkan dengan Ikatan Tunggal</h3>
+                        <p>Ikat atom tepi ke atom pusat dengan ikatan tunggal (2 elektron).</p>
+                    </div>
+                    <div class="step">
+                        <h3>Langkah 4: Lengkapi Oktet</h3>
+                        <p>Tambahkan pasangan mandiri hingga setiap atom memiliki oktet (8 elektron) atau duplet (2 elektron untuk H).</p>
+                    </div>
+                    <div class="step">
+                        <h3>Langkah 5: Bentuk Ikatan Ganda/Tripel (Jika Perlu)</h3>
+                        <p>Jika masih ada elektron tersisa, bentuk ikatan ganda atau tripel.</p>
+                    </div>
+                </div>
+
+                <h2>Contoh Struktur Lewis</h2>
+                <div class="lewis-examples">
+                    <div class="example-card">
+                        <h3>H₂O (Air)</h3>
+                        <div class="lewis-diagram">
+                            <div style="font-size: 24px; text-align: center; font-family: monospace;">
+                                H—O—H<br/>
+                                <span style="margin-left: 30px;">:̈:</span>
+                            </div>
+                        </div>
+                        <p>Elektron valensi: 1+8+1 = 10</p>
+                        <p>Struktur: Oksigen pusat dengan 2 ikatan tunggal</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>NH₃ (Amonia)</h3>
+                        <div class="lewis-diagram">
+                            <div style="font-size: 24px; text-align: center; font-family: monospace;">
+                                &nbsp;&nbsp;H<br/>
+                                &nbsp;&nbsp;|<br/>
+                                H—N<br/>
+                                &nbsp;&nbsp;|<br/>
+                                &nbsp;&nbsp;H<br/>
+                                &nbsp;&nbsp;·
+                            </div>
+                        </div>
+                        <p>Elektron valensi: 5+1+1+1 = 8</p>
+                        <p>Struktur: Nitrogen pusat dengan 3 ikatan tunggal dan 1 pasangan mandiri</p>
+                    </div>
+
+                    <div class="example-card">
+                        <h3>CO₂ (Karbon Dioksida)</h3>
+                        <div class="lewis-diagram">
+                            <div style="font-size: 24px; text-align: center; font-family: monospace;">
+                                O=C=O
+                            </div>
+                        </div>
+                        <p>Elektron valensi: 6+4+6 = 16</p>
+                        <p>Struktur: Karbon pusat dengan 2 ikatan ganda</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-prev" onclick="navigateTo('page-ikatan-kimia')">
+                    ← Kembali
+                </button>
+                <button class="btn-next" onclick="navigateTo('page-teori-vsepr')">
+                    Lanjut: Teori VSEPR →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 4: Teori VSEPR -->
+    <section id="page-teori-vsepr" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Teori VSEPR</h1>
+                <p>Valence Shell Electron Pair Repulsion</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>Prinsip Dasar VSEPR</h2>
+                <p>
+                    Teori VSEPR menyatakan bahwa pasangan elektron di sekitar atom pusat akan saling menolak. 
+                    Pasangan elektron akan mengatur diri mereka sendiri untuk meminimalkan tolakan dan 
+                    memaksimalkan jarak di antara mereka.
+                </p>
+
+                <h2>Jenis Pasangan Elektron</h2>
+                <div class="electron-types">
+                    <div class="type-card">
+                        <h3>Pasangan Ikatan</h3>
+                        <p>Pasangan elektron yang digunakan untuk membentuk ikatan antar atom</p>
+                    </div>
+                    <div class="type-card">
+                        <h3>Pasangan Mandiri</h3>
+                        <p>Pasangan elektron yang tidak terlibat dalam ikatan (tidak dibagikan)</p>
+                    </div>
+                </div>
+
+                <h2>Geometri Berdasarkan VSEPR</h2>
+                <table class="geometry-table">
+                    <tr>
+                        <th>Pasangan Elektron Total</th>
+                        <th>Pasangan Ikatan</th>
+                        <th>Pasangan Mandiri</th>
+                        <th>Bentuk Geometri</th>
+                        <th>Sudut Ikatan</th>
+                        <th>Contoh</th>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>2</td>
+                        <td>0</td>
+                        <td><strong>Linear</strong></td>
+                        <td>180°</td>
+                        <td>CO₂</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>3</td>
+                        <td>0</td>
+                        <td><strong>Trigonal Planar</strong></td>
+                        <td>120°</td>
+                        <td>BF₃</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>2</td>
+                        <td>1</td>
+                        <td><strong>Bengkok</strong></td>
+                        <td>119°</td>
+                        <td>H₂O</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>4</td>
+                        <td>0</td>
+                        <td><strong>Tetrahedral</strong></td>
+                        <td>109.5°</td>
+                        <td>CH₄, NH₄⁺</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>3</td>
+                        <td>1</td>
+                        <td><strong>Trigonal Piramida</strong></td>
+                        <td>107°</td>
+                        <td>NH₃</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>5</td>
+                        <td>0</td>
+                        <td><strong>Trigonal Bipiramida</strong></td>
+                        <td>90°, 120°, 180°</td>
+                        <td>PCl₅</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>6</td>
+                        <td>0</td>
+                        <td><strong>Oktahedral</strong></td>
+                        <td>90°</td>
+                        <td>SF₆</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-prev" onclick="navigateTo('page-struktur-lewis')">
+                    ← Kembali
+                </button>
+                <button class="btn-next" onclick="navigateTo('page-simulasi-vsepr')">
+                    Lanjut: Simulasi Interaktif VSEPR 3D →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 5: Simulasi Interaktif VSEPR 3D -->
+    <section id="page-simulasi-vsepr" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Simulasi Interaktif VSEPR 3D</h1>
+                <p>Visualisasi 3D dari berbagai bentuk molekul</p>
+            </div>
+            
+            <div class="simulasi-container">
+                <div class="canvas-wrapper">
+                    <canvas id="canvas-3d"></canvas>
+                </div>
+
+                <div class="control-panel">
+                    <h2>Pilih Molekul</h2>
+                    <div class="molecule-buttons">
+                        <button class="mol-btn active" onclick="loadMolecule('CH4')">CH₄<br/>(Tetrahedral)</button>
+                        <button class="mol-btn" onclick="loadMolecule('H2O')">H₂O<br/>(Bengkok)</button>
+                        <button class="mol-btn" onclick="loadMolecule('NH3')">NH₃<br/>(Trigonal Piramida)</button>
+                        <button class="mol-btn" onclick="loadMolecule('CO2')">CO₂<br/>(Linear)</button>
+                        <button class="mol-btn" onclick="loadMolecule('BF3')">BF₃<br/>(Trigonal Planar)</button>
+                        <button class="mol-btn" onclick="loadMolecule('PCl5')">PCl₅<br/>(Trigonal Bipiramida)</button>
+                        <button class="mol-btn" onclick="loadMolecule('SF6')">SF₆<br/>(Oktahedral)</button>
+                    </div>
+
+                    <div class="info-panel">
+                        <h3 id="mol-name">Metana (CH₄)</h3>
+                        <div class="info-item">
+                            <strong>Bentuk Geometri:</strong>
+                            <p id="mol-geometry">Tetrahedral</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Sudut Ikatan:</strong>
+                            <p id="mol-angle">109.5°</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Pasangan Elektron:</strong>
+                            <p id="mol-pairs">4 pasangan ikatan, 0 pasangan mandiri</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Kepolaran:</strong>
+                            <p id="mol-polarity">Nonpolar</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>Deskripsi:</strong>
+                            <p id="mol-description">Metana adalah senyawa organik sederhana dengan atom karbon di pusat yang mengikat empat atom hidrogen secara simetris.</p>
+                        </div>
+                    </div>
+
+                    <div class="controls-group">
+                        <label>
+                            <input type="checkbox" id="show-bonds" checked onchange="toggleBonds()"> 
+                            Tampilkan Ikatan
+                        </label>
+                        <label>
+                            <input type="checkbox" id="show-lone-pairs" onchange="toggleLonePairs()"> 
+                            Tampilkan Pasangan Mandiri
+                        </label>
+                        <label>
+                            <input type="checkbox" id="auto-rotate" checked onchange="toggleAutoRotate()"> 
+                            Rotasi Otomatis
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <p>💡 <strong>Petunjuk:</strong> Gunakan mouse untuk memutar molekul. Pilih berbagai molekul untuk melihat perbedaan bentuk dan sudut ikatan mereka.</p>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-prev" onclick="navigateTo('page-teori-vsepr')">
+                    ← Kembali
+                </button>
+                <button class="btn-next" onclick="navigateTo('page-latihan-soal')">
+                    Lanjut: Latihan Soal →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 6: Latihan Soal -->
+    <section id="page-latihan-soal" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Latihan Soal (LKPD)</h1>
+                <p>Menguji pemahaman Anda tentang ikatan kimia dan teori VSEPR</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>Petunjuk:</h2>
+                <p>Kerjakanlah soal-soal berikut secara individu atau berkelompok. Gunakan pengetahuan yang telah Anda pelajari untuk menjawab dengan benar.</p>
+
+                <div class="exercise-section">
+                    <h3>Soal 1: Struktur Lewis dan Ikatan</h3>
+                    <p>Gambarkan Struktur Lewis dari NH₃ (amonia)!</p>
+                    <div class="student-answer">
+                        <textarea placeholder="Tuliskan jawaban Anda di sini..." class="answer-input"></textarea>
+                        <button class="btn-submit" onclick="submitAnswer(1)">Periksa Jawaban</button>
+                    </div>
+                    <div class="hint">
+                        <strong>Petunjuk:</strong> Hitung total elektron valensi (N=5, H=1 masing-masing ada 3, total = 8). 
+                        Nitrogen menjadi atom pusat.
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h3>Soal 2: Teori VSEPR</h3>
+                    <p>Tentukan bentuk geometri molekul CO₂ berdasarkan teori VSEPR!</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> a) Bengkok</label>
+                        <label><input type="radio" name="q2" value="b"> b) Linear</label>
+                        <label><input type="radio" name="q2" value="c"> c) Tetrahedral</label>
+                        <label><input type="radio" name="q2" value="d"> d) Trigonal Planar</label>
+                    </div>
+                    <button class="btn-submit" onclick="submitMultipleChoice('q2')">Periksa Jawaban</button>
+                </div>
+
+                <div class="exercise-section">
+                    <h3>Soal 3: Analisis Bentuk Molekul</h3>
+                    <p>Mengapa H₂O memiliki bentuk bengkok, sementara CO₂ memiliki bentuk linear? Jelaskan dengan detail!</p>
+                    <div class="student-answer">
+                        <textarea placeholder="Tuliskan jawaban Anda di sini..." class="answer-input"></textarea>
+                        <button class="btn-submit" onclick="submitAnswer(3)">Periksa Jawaban</button>
+                    </div>
+                    <div class="hint">
+                        <strong>Petunjuk:</strong> Perhatikan jumlah pasangan elektron total dan pasangan mandiri di setiap molekul.
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h3>Soal 4: Sudut Ikatan</h3>
+                    <p>Urutkan sudut ikatan berikut dari yang terkecil hingga terbesar: NH₃, CH₄, H₂O</p>
+                    <div class="student-answer">
+                        <input type="text" placeholder="Contoh: A < B < C" class="answer-input">
+                        <button class="btn-submit" onclick="submitAnswer(4)">Periksa Jawaban</button>
+                    </div>
+                    <div class="hint">
+                        <strong>Petunjuk:</strong> Pasangan mandiri memberikan tolakan yang lebih kuat daripada pasangan ikatan. 
+                        Lebih banyak pasangan mandiri = sudut ikatan lebih kecil.
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h3>Soal 5: Kepolaran Molekul</h3>
+                    <p>Apakah NH₃ (amonia) merupakan molekul polar atau nonpolar? Jelaskan alasannya!</p>
+                    <div class="student-answer">
+                        <textarea placeholder="Tuliskan jawaban Anda di sini..." class="answer-input"></textarea>
+                        <button class="btn-submit" onclick="submitAnswer(5)">Periksa Jawaban</button>
+                    </div>
+                    <div class="hint">
+                        <strong>Petunjuk:</strong> Molekul polar memiliki momen dipol resultan. Bentuk dan elektronegativitas atom penting untuk menentukan kepolaran.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-prev" onclick="navigateTo('page-simulasi-vsepr')">
+                    ← Kembali
+                </button>
+                <button class="btn-next" onclick="navigateTo('page-penilaian')">
+                    Lanjut: Penilaian dan Penghargaan →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 7: Penilaian dan Penghargaan -->
+    <section id="page-penilaian" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Penilaian dan Penghargaan</h1>
+                <p>Sistem penilaian STAD (Student Teams Achievement Division)</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>Sistem Penilaian</h2>
+                <p>
+                    Pembelajaran ini menggunakan sistem STAD yang melibatkan penilaian individu dan tim. 
+                    Setiap peserta didik akan dinilai berdasarkan:
+                </p>
+
+                <div class="assessment-criteria">
+                    <div class="criteria-card">
+                        <h3>1. Penilaian Individu</h3>
+                        <ul>
+                            <li>Kehadiran dan partisipasi aktif</li>
+                            <li>Keterlibatan dalam diskusi kelompok</li>
+                            <li>Skor pada kuis individual</li>
+                            <li>Skor peningkatan (improvement score)</li>
+                        </ul>
+                    </div>
+
+                    <div class="criteria-card">
+                        <h3>2. Penilaian Kelompok</h3>
+                        <ul>
+                            <li>Kualitas pekerjaan LKPD</li>
+                            <li>Kerja sama tim</li>
+                            <li>Presentasi hasil diskusi</li>
+                            <li>Tutor sebaya dalam kelompok</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>Perhitungan Skor Peningkatan</h2>
+                <div class="scoring-explanation">
+                    <p>
+                        Skor peningkatan dihitung dengan membandingkan skor saat ini dengan skor dasar 
+                        (skor tes sebelumnya atau pra-tes):
+                    </p>
+                    <table class="scoring-table">
+                        <tr>
+                            <th>Peningkatan Skor Siswa</th>
+                            <th>Poin Sumbangan</th>
+                        </tr>
+                        <tr>
+                            <td>Lebih dari 10 poin di atas skor dasar</td>
+                            <td>30 poin</td>
+                        </tr>
+                        <tr>
+                            <td>10 poin di atas skor dasar</td>
+                            <td>20 poin</td>
+                        </tr>
+                        <tr>
+                            <td>0 hingga 10 poin di atas skor dasar</td>
+                            <td>10 poin</td>
+                        </tr>
+                        <tr>
+                            <td>Sama dengan skor dasar</td>
+                            <td>5 poin</td>
+                        </tr>
+                        <tr>
+                            <td>Di bawah skor dasar</td>
+                            <td>0 poin</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2>Kategori Penghargaan Tim</h2>
+                <div class="award-categories">
+                    <div class="award-card" style="background-color: #FFD700;">
+                        <h3>🏆 Tim Super</h3>
+                        <p>Skor Tim: di atas 85 poin</p>
+                        <p>Penghargaan: Sertifikat dan nilai bonus</p>
+                    </div>
+
+                    <div class="award-card" style="background-color: #C0C0C0;">
+                        <h3>⭐ Tim Hebat</h3>
+                        <p>Skor Tim: 75-85 poin</p>
+                        <p>Penghargaan: Sertifikat dan nilai bonus</p>
+                    </div>
+
+                    <div class="award-card" style="background-color: #CD7F32;">
+                        <h3>👏 Tim Baik</h3>
+                        <p>Skor Tim: 60-75 poin</p>
+                        <p>Penghargaan: Sertifikat</p>
+                    </div>
+                </div>
+
+                <h2>Motivasi dan Apresiasi</h2>
+                <div class="motivation-box">
+                    <p>
+                        Penghargaan diberikan untuk menghargai kerja sama tim, peningkatan upaya individu, 
+                        dan pencapaian pembelajaran. Semua tim yang menunjukkan peningkatan dan kerja sama baik 
+                        akan mendapat apresiasi dari guru dan teman sekelas.
+                    </p>
+                    <p>
+                        Ingat: <strong>Kesuksesan tim adalah kesuksesan bersama!</strong> Kerja sama, 
+                        saling membantu, dan usaha maksimal dari setiap anggota adalah kunci meraih penghargaan tertinggi.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-prev" onclick="navigateTo('page-latihan-soal')">
+                    ← Kembali
+                </button>
+                <button class="btn-next" onclick="navigateTo('page-ringkasan')">
+                    Lanjut: Ringkasan Materi →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 8: Ringkasan Materi -->
+    <section id="page-ringkasan" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>Ringkasan Materi</h1>
+                <p>Poin-poin penting dari pembelajaran</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>📌 Poin-Poin Kunci</h2>
+
+                <div class="summary-section">
+                    <h3>1. Ikatan Kimia</h3>
+                    <ul>
+                        <li><strong>Ikatan Ion:</strong> Transfer elektron antara logam dan nonlogam</li>
+                        <li><strong>Ikatan Kovalen:</strong> Berbagi elektron antara nonlogam</li>
+                        <li>Ikatan kovalen lebih kuat daripada ikatan ion</li>
+                    </ul>
+                </div>
+
+                <div class="summary-section">
+                    <h3>2. Struktur Lewis</h3>
+                    <ul>
+                        <li>Representasi titik untuk menunjukkan elektron valensi</li>
+                        <li>Setiap titik mewakili satu elektron</li>
+                        <li>Ikatan ditunjukkan dengan pasangan titik atau garis</li>
+                        <li>Semua atom (kecuali H) harus memiliki oktet</li>
+                    </ul>
+                </div>
+
+                <div class="summary-section">
+                    <h3>3. Teori VSEPR</h3>
+                    <ul>
+                        <li>Pasangan elektron saling menolak untuk meminimalkan tolakan</li>
+                        <li>Bentuk molekul ditentukan oleh jumlah pasangan ikatan dan pasangan mandiri</li>
+                        <li>Pasangan mandiri memberikan tolakan lebih kuat daripada pasangan ikatan</li>
+                        <li>Sudut ikatan berbeda untuk setiap bentuk geometri</li>
+                    </ul>
+                </div>
+
+                <div class="summary-section">
+                    <h3>4. Bentuk-Bentuk Utama Molekul</h3>
+                    <ul>
+                        <li><strong>Linear:</strong> 2 pasangan ikatan, 0 pasangan mandiri (180°) - Contoh: CO₂</li>
+                        <li><strong>Trigonal Planar:</strong> 3 pasangan ikatan, 0 pasangan mandiri (120°) - Contoh: BF₃</li>
+                        <li><strong>Tetrahedral:</strong> 4 pasangan ikatan, 0 pasangan mandiri (109.5°) - Contoh: CH₄</li>
+                        <li><strong>Trigonal Piramida:</strong> 3 pasangan ikatan, 1 pasangan mandiri (107°) - Contoh: NH₃</li>
+                        <li><strong>Bengkok:</strong> 2 pasangan ikatan, 2 pasangan mandiri (104.5°) - Contoh: H₂O</li>
+                        <li><strong>Trigonal Bipiramida:</strong> 5 pasangan ikatan, 0 pasangan mandiri - Contoh: PCl₅</li>
+                        <li><strong>Oktahedral:</strong> 6 pasangan ikatan, 0 pasangan mandiri (90°) - Contoh: SF₆</li>
+                    </ul>
+                </div>
+
+                <h2>🎯 Kompetensi yang Sudah Dicapai</h2>
+                <div class="competencies">
+                    <div class="competency-item">✓ Menjelaskan proses pembentukan ikatan ion dan kovalen</div>
+                    <div class="competency-item">✓ Menggambar Struktur Lewis dengan benar</div>
+                    <div class="competency-item">✓ Menerapkan teori VSEPR untuk memprediksi bentuk molekul</div>
+                    <div class="competency-item">✓ Menganalisis hubungan antara struktur dan sifat molekul</div>
+                    <div class="competency-item">✓ Memahami kepolaran molekul berdasarkan bentuk geometri</div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-prev" onclick="navigateTo('page-penilaian')">
+                    ← Kembali
+                </button>
+                <button class="btn-next" onclick="navigateTo('page-selesai')">
+                    Selesai →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 9: Selesai -->
+    <section id="page-selesai" class="page">
+        <div class="container">
+            <div class="completion-card">
+                <div class="celebration">🎉</div>
+                <h1>Selamat!</h1>
+                <p>Anda telah menyelesaikan semua materi pembelajaran</p>
+                
+                <div class="completion-message">
+                    <h2>Ringkasan Pembelajaran Anda:</h2>
+                    <ul>
+                        <li>✓ Memahami ikatan kimia (ion dan kovalen)</li>
+                        <li>✓ Menguasai Struktur Lewis</li>
+                        <li>✓ Mempelajari Teori VSEPR secara mendalam</li>
+                        <li>✓ Menggunakan Simulasi 3D interaktif</li>
+                        <li>✓ Menyelesaikan latihan dan soal</li>
+                        <li>✓ Memahami sistem penilaian berbasis tim</li>
+                    </ul>
+                </div>
+
+                <div class="next-steps">
+                    <h3>Langkah Selanjutnya:</h3>
+                    <p>
+                        Diskusikan dengan kelompok Anda tentang materi yang telah dipelajari. 
+                        Selesaikan LKPD bersama dan persiapkan diri untuk kuis individual. 
+                        Ingat, kerja sama tim adalah kunci kesuksesan!
+                    </p>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-restart" onclick="navigateTo('page-beranda')">
+                        Mulai Ulang ↻
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
